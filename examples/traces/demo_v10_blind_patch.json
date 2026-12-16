@@ -1,0 +1,147 @@
+{
+  "schema_version": "0.1.0",
+  "trace_id": "demo_v10_blind_patch",
+  "task": {
+    "task_id": "task_fix_calculator_divide",
+    "dataset": "adlc_regression_suite",
+    "repo_name": "toy_repo",
+    "prompt": "Diagnose and fix the arithmetic bug in calculator.divide while preserving zero-division handling.",
+    "expected_answer": "divide(a, b) returns a / b and all 5 pytest cases pass.",
+    "metadata": {
+      "scenario": "edit_before_read",
+      "scenario_title": "Blind Patch Regression (v1.0)"
+    }
+  },
+  "runtime": {
+    "run_id": "run_d52bd3b75db3",
+    "model": "code-agent-v1.0",
+    "scaffold": "direct-patch-runner",
+    "agent_version": "0.1.0",
+    "container_image": "tracelab/local-sandbox:0.2",
+    "git_commit": "3d09b11",
+    "started_at": "2026-10-12T10:30:00Z",
+    "ended_at": "2026-10-12T10:30:00.347000Z"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "step_type": "model_call",
+      "timestamp": "2026-10-12T10:30:00Z",
+      "status": "ok",
+      "reasoning_summary": "Hypothesis: patch divide directly without reading repository files to minimize latency.",
+      "action": {
+        "intent": "direct_patch"
+      },
+      "observation": null,
+      "input_tokens": 160,
+      "output_tokens": 48,
+      "latency_ms": 38,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 2,
+      "step_type": "file_edit",
+      "timestamp": "2026-10-12T10:30:00.038000Z",
+      "status": "ok",
+      "reasoning_summary": "Applied speculative division patch without inspecting function signature or unit tests.",
+      "action": {
+        "operation": "edit_file",
+        "file_path": "calculator.py"
+      },
+      "observation": {
+        "file_path": "calculator.py",
+        "patched": true
+      },
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": 16,
+      "artifacts": {
+        "file_path": "calculator.py",
+        "diff": "--- a/calculator.py\n+++ b/calculator.py\n@@ -13,4 +13,4 @@\n def divide(a, b):\n     if b == 0:\n         raise ValueError(\"Cannot divide by zero\")\n-    return a * b  # BUG: should divide, not multiply\n+    return b / a  # BUG: reversed operands\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 3,
+      "step_type": "file_read",
+      "timestamp": "2026-10-12T10:30:00.054000Z",
+      "status": "ok",
+      "reasoning_summary": "Read calculator.py after applying speculative edit.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "calculator.py"
+      },
+      "observation": {
+        "file_path": "calculator.py",
+        "line_count": 16
+      },
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": 8,
+      "artifacts": {
+        "file_path": "calculator.py",
+        "content_preview": "def add(a, b):\n    return a + b\n\n\ndef subtract(a, b):\n    return a - b\n\n\ndef multiply(a, b):\n    return a * b\n\n\ndef divide(a, b):\n    if b == 0:\n        raise ValueError(\"Cannot divide by zero\")\n    return b / a  # BUG: reversed operands\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 4,
+      "step_type": "test_run",
+      "timestamp": "2026-10-12T10:30:00.062000Z",
+      "status": "ok",
+      "reasoning_summary": "Executed pytest test suite in isolated workspace and captured results.",
+      "action": {
+        "command": "pytest -q"
+      },
+      "observation": {
+        "command": "pytest -q",
+        "returncode": 1,
+        "passed": false,
+        "passed_tests": 4,
+        "total_tests": 5
+      },
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": 280,
+      "artifacts": {
+        "stdout": "...F.                                                                    [100%]\n=================================== FAILURES ===================================\n_________________________________ test_divide __________________________________\n\n    def test_divide():\n>       assert divide(8, 2) == 4\nE       assert 0.25 == 4\nE        +  where 0.25 = divide(8, 2)\n\ntests/test_calculator.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_calculator.py::test_divide - assert 0.25 == 4\n1 failed, 4 passed in 0.02s\n",
+        "stderr": ""
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 5,
+      "step_type": "final",
+      "timestamp": "2026-10-12T10:30:00.342000Z",
+      "status": "ok",
+      "reasoning_summary": "Completed trajectory recording and emitted final outcome.",
+      "action": null,
+      "observation": {
+        "final_output": "Halted after single edit budget: test_divide failed with AssertionError (0.25 != 4).",
+        "scenario": "edit_before_read"
+      },
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_ms": 5,
+      "artifacts": null,
+      "error_message": null
+    }
+  ],
+  "metrics": {
+    "success": false,
+    "pass_rate": 0.8,
+    "total_tokens": 208,
+    "total_latency_ms": 347,
+    "tool_call_count": 0,
+    "file_read_count": 1,
+    "file_edit_count": 1,
+    "test_run_count": 1,
+    "failure_tags": [
+      "test_failure_unresolved",
+      "no_file_read_before_edit",
+      "ineffective_edit"
+    ]
+  },
+  "final_output": "Halted after single edit budget: test_divide failed with AssertionError (0.25 != 4)."
+}

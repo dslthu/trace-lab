@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.1.0",
+  "trace_id": "demo_openhands_url_router",
+  "task": {
+    "task_id": "task_url_router_port_preserve",
+    "dataset": "openhands_import",
+    "repo_name": "edge-router",
+    "prompt": "Fix query-string port parsing in url_router.normalize_endpoint so port numbers before `?` are preserved.",
+    "expected_answer": null,
+    "metadata": {
+      "source_adapter": "openhands"
+    }
+  },
+  "runtime": {
+    "run_id": "run_a52e92640ca3",
+    "model": "claude-sonnet-4",
+    "scaffold": "openhands",
+    "agent_version": "0.28.0",
+    "container_image": null,
+    "git_commit": null,
+    "started_at": "2026-10-12T10:15:00Z",
+    "ended_at": "2026-10-12T10:15:01.880000Z"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "step_type": "file_read",
+      "timestamp": "2026-10-12T10:15:00Z",
+      "status": "ok",
+      "reasoning_summary": "Inspect url_router.py to see how host, port, and query strings are split.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "url_router.py"
+      },
+      "observation": {
+        "file_path": "url_router.py",
+        "chars": 216
+      },
+      "input_tokens": 310,
+      "output_tokens": 46,
+      "latency_ms": 310,
+      "artifacts": {
+        "file_path": "url_router.py",
+        "content_preview": "from urllib.parse import urlsplit\n\ndef normalize_endpoint(raw_url: str) -> str:\n    parts = urlsplit(raw_url.strip())\n    host = parts.hostname or \"localhost\"\n    return f\"{parts.scheme}://{host}{parts.path or '/'}\"\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 2,
+      "step_type": "test_run",
+      "timestamp": "2026-10-12T10:15:00.310000Z",
+      "status": "ok",
+      "reasoning_summary": "Run existing router unit tests to reproduce the port-stripping failure.",
+      "action": {
+        "command": "pytest -q tests/test_url_router.py"
+      },
+      "observation": {
+        "command": "pytest -q tests/test_url_router.py",
+        "returncode": 1,
+        "passed": false
+      },
+      "input_tokens": 460,
+      "output_tokens": 52,
+      "latency_ms": 420,
+      "artifacts": {
+        "stdout": "...F..\nFAILED tests/test_url_router.py::test_preserves_custom_port - AssertionError: assert 'https://api.internal/v1' == 'https://api.internal:8443/v1'\n1 failed, 5 passed in 0.04s\n",
+        "stderr": ""
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 3,
+      "step_type": "file_edit",
+      "timestamp": "2026-10-12T10:15:00.730000Z",
+      "status": "ok",
+      "reasoning_summary": "Include parts.port in netloc when an explicit port is present.",
+      "action": {
+        "operation": "edit_file",
+        "file_path": "url_router.py"
+      },
+      "observation": {
+        "file_path": "url_router.py",
+        "status": "edit"
+      },
+      "input_tokens": 640,
+      "output_tokens": 88,
+      "latency_ms": 510,
+      "artifacts": {
+        "file_path": "url_router.py",
+        "diff": "--- a/url_router.py\n+++ b/url_router.py\n@@ -1,2 +1,3 @@\n     host = parts.hostname or \"localhost\"\n-    return f\"{parts.scheme}://{host}{parts.path or '/'}\"\n+    netloc = f\"{host}:{parts.port}\" if parts.port else host\n+    return f\"{parts.scheme}://{netloc}{parts.path or '/'}\"\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 4,
+      "step_type": "test_run",
+      "timestamp": "2026-10-12T10:15:01.240000Z",
+      "status": "ok",
+      "reasoning_summary": "Re-run unit tests to verify custom ports and default URLs pass.",
+      "action": {
+        "command": "pytest -q tests/test_url_router.py"
+      },
+      "observation": {
+        "command": "pytest -q tests/test_url_router.py",
+        "returncode": 0,
+        "passed": true
+      },
+      "input_tokens": 730,
+      "output_tokens": 41,
+      "latency_ms": 380,
+      "artifacts": {
+        "stdout": "......\n6 passed in 0.03s\n",
+        "stderr": ""
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 5,
+      "step_type": "final",
+      "timestamp": "2026-10-12T10:15:01.620000Z",
+      "status": "ok",
+      "reasoning_summary": "All tests pass; ready to conclude task.",
+      "action": {
+        "action": "finish"
+      },
+      "observation": {
+        "final_output": "Preserved explicit ports in normalize_endpoint and verified all 6 router tests pass."
+      },
+      "input_tokens": 790,
+      "output_tokens": 39,
+      "latency_ms": 260,
+      "artifacts": null,
+      "error_message": null
+    }
+  ],
+  "metrics": {
+    "success": true,
+    "pass_rate": 1.0,
+    "total_tokens": 3196,
+    "total_latency_ms": 1880,
+    "tool_call_count": 0,
+    "file_read_count": 1,
+    "file_edit_count": 1,
+    "test_run_count": 2,
+    "failure_tags": []
+  },
+  "final_output": "Preserved explicit ports in normalize_endpoint and verified all 6 router tests pass."
+}

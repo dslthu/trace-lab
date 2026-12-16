@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment & OS
+.DS_Store
+.env
+.env.local
+
+# Runtime traces (keep curated out-of-the-box demo traces tracked)
+examples/traces/*.json
+!examples/traces/demo_*.json
+!examples/traces/.gitkeep

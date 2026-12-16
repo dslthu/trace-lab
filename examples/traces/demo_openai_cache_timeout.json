@@ -1,0 +1,128 @@
+{
+  "schema_version": "0.1.0",
+  "trace_id": "demo_openai_cache_timeout",
+  "task": {
+    "task_id": "task_fix_token_ttl_eviction",
+    "dataset": "service_reliability_eval",
+    "repo_name": "session-gateway",
+    "prompt": "Fix stale token retention in session_cache.py when sliding TTL refresh races with eviction.",
+    "expected_answer": null,
+    "metadata": {
+      "source_adapter": "openai"
+    }
+  },
+  "runtime": {
+    "run_id": "run_11203c91f84c",
+    "model": "gpt-4.1-mini",
+    "scaffold": "openai-tool-runner",
+    "agent_version": "1.2.0",
+    "container_image": null,
+    "git_commit": "7b2e19c",
+    "started_at": "2026-10-12T10:00:00Z",
+    "ended_at": "2026-10-12T10:00:10.293000Z"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "step_type": "file_read",
+      "timestamp": "2026-10-12T10:00:00Z",
+      "status": "ok",
+      "reasoning_summary": "Inspect session_cache.py first to understand TTL expiration timestamps.",
+      "action": {
+        "tool": "read_file",
+        "file_path": "session_cache.py"
+      },
+      "observation": {
+        "file_path": "session_cache.py",
+        "chars": 197
+      },
+      "input_tokens": 410,
+      "output_tokens": 64,
+      "latency_ms": 14,
+      "artifacts": {
+        "file_path": "session_cache.py",
+        "content_preview": "class SessionCache:\n    def get(self, key: str, now: float):\n        entry = self._store.get(key)\n        if not entry or entry.expires_at < now:\n            return None\n        return entry.value\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 2,
+      "step_type": "file_edit",
+      "timestamp": "2026-10-12T10:00:00.014000Z",
+      "status": "ok",
+      "reasoning_summary": "Patch boundary condition `<= now` and evict expired key immediately.",
+      "action": {
+        "tool": "apply_patch",
+        "file_path": "session_cache.py"
+      },
+      "observation": {
+        "file_path": "session_cache.py",
+        "result": "Patched session_cache.py"
+      },
+      "input_tokens": 620,
+      "output_tokens": 95,
+      "latency_ms": 19,
+      "artifacts": {
+        "file_path": "session_cache.py",
+        "diff": "--- a/session_cache.py\n+++ b/session_cache.py\n@@ -1,2 +1,3 @@\n-        if not entry or entry.expires_at < now:\n+        if not entry or entry.expires_at <= now:\n+            self._store.pop(key, None)\n             return None\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 3,
+      "step_type": "test_run",
+      "timestamp": "2026-10-12T10:00:00.033000Z",
+      "status": "timeout",
+      "reasoning_summary": "Run integration test suite for concurrency and sliding TTL refresh.",
+      "action": {
+        "tool": "run_tests",
+        "command": "pytest -q tests/test_session_cache.py"
+      },
+      "observation": {
+        "command": "pytest -q tests/test_session_cache.py",
+        "returncode": 124,
+        "passed": false
+      },
+      "input_tokens": 780,
+      "output_tokens": 48,
+      "latency_ms": 10000,
+      "artifacts": {
+        "stdout": "TimeoutError: test_concurrent_sliding_refresh timed out after 10000ms waiting on lock.",
+        "stderr": ""
+      },
+      "error_message": "TimeoutError: test_concurrent_sliding_refresh timed out after 10000ms waiting on lock."
+    },
+    {
+      "step_id": 4,
+      "step_type": "final",
+      "timestamp": "2026-10-12T10:00:10.033000Z",
+      "status": "ok",
+      "reasoning_summary": "Stopping run: integration test timed out during concurrent lock acquisition before sliding refresh fix could be verified.",
+      "action": null,
+      "observation": {
+        "final_output": "Stopping run: integration test timed out during concurrent lock acquisition before sliding refresh fix could be verified."
+      },
+      "input_tokens": 910,
+      "output_tokens": 52,
+      "latency_ms": 260,
+      "artifacts": null,
+      "error_message": null
+    }
+  ],
+  "metrics": {
+    "success": false,
+    "pass_rate": 0.0,
+    "total_tokens": 2979,
+    "total_latency_ms": 10293,
+    "tool_call_count": 0,
+    "file_read_count": 1,
+    "file_edit_count": 1,
+    "test_run_count": 1,
+    "failure_tags": [
+      "test_failure_unresolved",
+      "tool_error",
+      "ineffective_edit"
+    ]
+  },
+  "final_output": "Stopping run: integration test timed out during concurrent lock acquisition before sliding refresh fix could be verified."
+}
