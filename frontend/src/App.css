@@ -106,6 +106,16 @@ h2 {
   font-weight: 700;
 }
 
+.demoModePill {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
 .brandBlock p {
   margin: 0;
   font-size: 12.5px;
@@ -196,6 +206,54 @@ h2 {
 .ghostButton:hover {
   background: #f8fafc;
   border-color: #94a3b8;
+}
+
+.ghostButton.activeGhost {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.comparisonStack {
+  display: grid;
+  gap: 16px;
+}
+
+.traceEstimandBanner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.prefixBreakSection {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: grid;
+  gap: 8px;
+}
+
+.prefixBreakSection h4 {
+  margin: 0;
+  font-size: 12px;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.prefixBreakList {
+  display: grid;
+  gap: 8px;
+}
+
+.prefixBreakCard {
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: grid;
+  gap: 4px;
 }
 
 .errorBanner {

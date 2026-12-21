@@ -55,6 +55,16 @@ class StepStatus(str, Enum):
     skipped = "skipped"
 
 
+class PrefixBreakEvent(BaseModel):
+    step_id: int
+    cause: str
+    previous_input_tokens: int
+    current_input_tokens: int
+    cached_input_tokens: int
+    invalidated_tokens: int
+    detail: str
+
+
 class AgentStep(BaseModel):
     step_id: int
     step_type: StepType
@@ -71,6 +81,9 @@ class AgentStep(BaseModel):
     observation: dict[str, Any] | None = None
     input_tokens: int | None = None
     output_tokens: int | None = None
+    cached_input_tokens: int | None = None
+    cache_write_tokens: int | None = None
+    sandbox_idle_ms: int | None = None
     latency_ms: int | None = None
     artifacts: dict[str, Any] | None = None
     error_message: str | None = None
@@ -86,6 +99,15 @@ class EvaluationMetrics(BaseModel):
     file_edit_count: int
     test_run_count: int
     failure_tags: list[str] = Field(default_factory=list)
+    ungrounded_edit_files: list[str] = Field(default_factory=list)
+    dead_read_files: list[str] = Field(default_factory=list)
+    dead_context_ratio: float = 0.0
+    loop_period: int | None = None
+    cached_input_tokens: int = 0
+    uncached_prefill_tokens: int = 0
+    prefix_cache_hit_rate: float | None = None
+    token_amplification_factor: float = 1.0
+    prefix_break_events: list[PrefixBreakEvent] = Field(default_factory=list)
 
 
 class AgentTrace(BaseModel):
@@ -129,6 +151,7 @@ def _sample_trace() -> AgentTrace:
                 reasoning_summary="Plan: inspect implementation and unit tests, run pytest, and apply a minimal fix.",
                 input_tokens=180,
                 output_tokens=48,
+                cached_input_tokens=0,
                 latency_ms=35,
             )
         ],

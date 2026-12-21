@@ -1,0 +1,177 @@
+{
+  "schema_version": "0.1.0",
+  "trace_id": "demo_swe_base_django_16527",
+  "task": {
+    "task_id": "django__django-16527",
+    "dataset": "swebench_verified_paired",
+    "repo_name": "django/django",
+    "prompt": "Guard show_save_as_new in django/contrib/admin/templatetags/admin_modify.py so save_as_new requires has_add_permission in addition to has_change_permission.",
+    "expected_answer": "All 18 tests in tests/admin_views/test_templatetags.py pass without regressions.",
+    "metadata": {
+      "cohort_role": "baseline",
+      "static_retrieval_score": 0.6,
+      "context_policy": "sliding_window_truncation"
+    }
+  },
+  "runtime": {
+    "run_id": "run_base_django_16527",
+    "model": "qwen2.5-coder-32b-base",
+    "scaffold": "openhands-v0.18-sliding-trunc",
+    "agent_version": "0.18.0",
+    "container_image": "ghcr.io/dslthu/swebench-runner:1.8",
+    "git_commit": "89b10d4",
+    "started_at": "2026-12-15T12:10:00Z",
+    "ended_at": "2026-12-15T12:10:18Z"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:10:00Z",
+      "status": "ok",
+      "reasoning_summary": "Read top-level README.rst for repository overview.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "README.rst"
+      },
+      "observation": {
+        "file_path": "README.rst",
+        "chars": 3400
+      },
+      "input_tokens": 1900,
+      "output_tokens": 60,
+      "cached_input_tokens": 1400,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 140,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 2,
+      "step_type": "file_edit",
+      "timestamp": "2026-12-15T14:10:02Z",
+      "status": "ok",
+      "reasoning_summary": "Speculatively patch django/contrib/admin/templatetags/admin_modify.py without reading its context variables.",
+      "action": {
+        "operation": "edit_file",
+        "file_path": "django/contrib/admin/templatetags/admin_modify.py"
+      },
+      "observation": {
+        "file_path": "django/contrib/admin/templatetags/admin_modify.py",
+        "status": "edited"
+      },
+      "input_tokens": 3400,
+      "output_tokens": 110,
+      "cached_input_tokens": 1850,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 310,
+      "artifacts": {
+        "file_path": "django/contrib/admin/templatetags/admin_modify.py",
+        "diff": "--- a/django/contrib/admin/templatetags/admin_modify.py\n+++ b/django/contrib/admin/templatetags/admin_modify.py\n@@ -98,3 +98,3 @@\n-        'show_save_as_new': not is_popup\n+        'show_save_as_new': request.user.is_superuser\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 3,
+      "step_type": "test_run",
+      "timestamp": "2026-12-15T14:10:05Z",
+      "status": "ok",
+      "reasoning_summary": "Execute pytest on tests/admin_views/test_templatetags.py; NameError on undefined `request`.",
+      "action": {
+        "command": "pytest -q tests/admin_views/test_templatetags.py",
+        "prefix_break_cause": "dynamic_prompt_injection"
+      },
+      "observation": {
+        "command": "pytest -q tests/admin_views/test_templatetags.py",
+        "returncode": 1,
+        "passed": false,
+        "passed_tests": 14,
+        "total_tests": 18
+      },
+      "input_tokens": 5200,
+      "output_tokens": 74,
+      "cached_input_tokens": 64,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 1420,
+      "artifacts": {
+        "stdout": "FAILED tests/admin_views/test_templatetags.py::test_submit_row - NameError: name 'request' is not defined\n",
+        "stderr": ""
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 4,
+      "step_type": "final",
+      "timestamp": "2026-12-15T14:10:06Z",
+      "status": "ok",
+      "reasoning_summary": "Aborting run with unresolved test failures.",
+      "action": {
+        "action": "finish",
+        "prefix_break_cause": "dynamic_prompt_injection"
+      },
+      "observation": {
+        "final_output": "Patch failed verification."
+      },
+      "input_tokens": 5800,
+      "output_tokens": 50,
+      "cached_input_tokens": 64,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 160,
+      "artifacts": null,
+      "error_message": null
+    }
+  ],
+  "metrics": {
+    "success": false,
+    "pass_rate": 0.7778,
+    "total_tokens": 16594,
+    "total_latency_ms": 2030,
+    "tool_call_count": 0,
+    "file_read_count": 1,
+    "file_edit_count": 1,
+    "test_run_count": 1,
+    "failure_tags": [
+      "test_failure_unresolved",
+      "no_file_read_before_edit",
+      "ineffective_edit",
+      "prefix_cache_invalidation"
+    ],
+    "ungrounded_edit_files": [
+      "django/contrib/admin/templatetags/admin_modify.py"
+    ],
+    "dead_read_files": [
+      "README.rst"
+    ],
+    "dead_context_ratio": 1.0,
+    "loop_period": null,
+    "cached_input_tokens": 3378,
+    "uncached_prefill_tokens": 12922,
+    "prefix_cache_hit_rate": 0.2072,
+    "token_amplification_factor": 2.8103,
+    "prefix_break_events": [
+      {
+        "step_id": 3,
+        "cause": "dynamic_prompt_injection",
+        "previous_input_tokens": 3400,
+        "current_input_tokens": 5200,
+        "cached_input_tokens": 64,
+        "invalidated_tokens": 3336,
+        "detail": "Step 3 invalidated 3,336 prefix tokens near prompt header (cached=64 vs expected>=3,400)."
+      },
+      {
+        "step_id": 4,
+        "cause": "dynamic_prompt_injection",
+        "previous_input_tokens": 5200,
+        "current_input_tokens": 5800,
+        "cached_input_tokens": 64,
+        "invalidated_tokens": 5136,
+        "detail": "Step 4 invalidated 5,136 prefix tokens near prompt header (cached=64 vs expected>=5,200)."
+      }
+    ]
+  },
+  "final_output": "Baseline execution finished for django__django-16527."
+}

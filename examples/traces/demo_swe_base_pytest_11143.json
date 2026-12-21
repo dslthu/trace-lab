@@ -1,0 +1,233 @@
+{
+  "schema_version": "0.1.0",
+  "trace_id": "demo_swe_base_pytest_11143",
+  "task": {
+    "task_id": "pytest-dev__pytest-11143",
+    "dataset": "swebench_verified_paired",
+    "repo_name": "pytest-dev/pytest",
+    "prompt": "Fix TypeError in AssertionRewriter.is_marked_for_rewrite when the first statement in a module AST is a numeric literal instead of a docstring.",
+    "expected_answer": "All 22 tests in testing/test_assertrewrite.py pass without regressions.",
+    "metadata": {
+      "cohort_role": "baseline",
+      "static_retrieval_score": 0.72,
+      "context_policy": "sliding_window_truncation"
+    }
+  },
+  "runtime": {
+    "run_id": "run_base_pytest_11143",
+    "model": "qwen2.5-coder-32b-base",
+    "scaffold": "openhands-v0.18-sliding-trunc",
+    "agent_version": "0.18.0",
+    "container_image": "ghcr.io/dslthu/swebench-runner:1.8",
+    "git_commit": "89b10d4",
+    "started_at": "2026-12-15T12:30:00Z",
+    "ended_at": "2026-12-15T12:30:18Z"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:30:01Z",
+      "status": "ok",
+      "reasoning_summary": "Exploratory read on README.rst.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "README.rst"
+      },
+      "observation": {
+        "file_path": "README.rst",
+        "chars": 4100
+      },
+      "input_tokens": 2400,
+      "output_tokens": 60,
+      "cached_input_tokens": 1200,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 200,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 2,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:30:02Z",
+      "status": "ok",
+      "reasoning_summary": "Exploratory read on CHANGELOG.rst.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "CHANGELOG.rst"
+      },
+      "observation": {
+        "file_path": "CHANGELOG.rst",
+        "chars": 4100
+      },
+      "input_tokens": 4800,
+      "output_tokens": 60,
+      "cached_input_tokens": 2400,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 200,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 3,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:30:03Z",
+      "status": "ok",
+      "reasoning_summary": "Exploratory read on src/_pytest/config/__init__.py.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "src/_pytest/config/__init__.py"
+      },
+      "observation": {
+        "file_path": "src/_pytest/config/__init__.py",
+        "chars": 4100
+      },
+      "input_tokens": 7200,
+      "output_tokens": 60,
+      "cached_input_tokens": 4800,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 200,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 4,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:30:04Z",
+      "status": "ok",
+      "reasoning_summary": "Read src/_pytest/assertion/rewrite.py.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "src/_pytest/assertion/rewrite.py"
+      },
+      "observation": {
+        "file_path": "src/_pytest/assertion/rewrite.py",
+        "chars": 7600
+      },
+      "input_tokens": 9600,
+      "output_tokens": 75,
+      "cached_input_tokens": 7100,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 230,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 5,
+      "step_type": "file_edit",
+      "timestamp": "2026-12-15T14:30:06Z",
+      "status": "ok",
+      "reasoning_summary": "Guard isinstance(node.value, str) in src/_pytest/assertion/rewrite.py.",
+      "action": {
+        "operation": "edit_file",
+        "file_path": "src/_pytest/assertion/rewrite.py"
+      },
+      "observation": {
+        "file_path": "src/_pytest/assertion/rewrite.py",
+        "status": "edited"
+      },
+      "input_tokens": 11200,
+      "output_tokens": 96,
+      "cached_input_tokens": 9500,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 290,
+      "artifacts": {
+        "file_path": "src/_pytest/assertion/rewrite.py",
+        "diff": "--- a/src/_pytest/assertion/rewrite.py\n+++ b/src/_pytest/assertion/rewrite.py\n@@ -742,7 +742,7 @@ class AssertionRewriter(ast.NodeVisitor):\n     @staticmethod\n     def is_marked_for_rewrite(node: ast.expr) -> bool:\n-        return isinstance(node, ast.Constant) and 'PYTEST_DONT_REWRITE' in node.value\n+        return isinstance(node, ast.Constant) and isinstance(node.value, str) and 'PYTEST_DONT_REWRITE' in node.value\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 6,
+      "step_type": "test_run",
+      "timestamp": "2026-12-15T14:30:22Z",
+      "status": "ok",
+      "reasoning_summary": "Full pytest run returned after 15s sandbox wait; HBM RadixCache evicted prefix.",
+      "action": {
+        "command": "pytest -q testing/test_assertrewrite.py"
+      },
+      "observation": {
+        "command": "pytest -q testing/test_assertrewrite.py",
+        "returncode": 0,
+        "passed": true,
+        "passed_tests": 22,
+        "total_tests": 22
+      },
+      "input_tokens": 12600,
+      "output_tokens": 54,
+      "cached_input_tokens": 256,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": 15200,
+      "latency_ms": 15900,
+      "artifacts": {
+        "stdout": "22 passed in 14.8s\n",
+        "stderr": ""
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 7,
+      "step_type": "final",
+      "timestamp": "2026-12-15T14:30:23Z",
+      "status": "ok",
+      "reasoning_summary": "Tests pass despite high token amplification and KV eviction.",
+      "action": {
+        "action": "finish"
+      },
+      "observation": {
+        "final_output": "Resolved pytest-dev__pytest-11143."
+      },
+      "input_tokens": 13100,
+      "output_tokens": 48,
+      "cached_input_tokens": 12500,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 160,
+      "artifacts": null,
+      "error_message": null
+    }
+  ],
+  "metrics": {
+    "success": true,
+    "pass_rate": 1.0,
+    "total_tokens": 61353,
+    "total_latency_ms": 17180,
+    "tool_call_count": 0,
+    "file_read_count": 4,
+    "file_edit_count": 1,
+    "test_run_count": 1,
+    "failure_tags": [
+      "excessive_file_reads",
+      "prefix_cache_invalidation"
+    ],
+    "ungrounded_edit_files": [],
+    "dead_read_files": [
+      "README.rst",
+      "CHANGELOG.rst",
+      "src/_pytest/config/__init__.py"
+    ],
+    "dead_context_ratio": 0.75,
+    "loop_period": null,
+    "cached_input_tokens": 37756,
+    "uncached_prefill_tokens": 23144,
+    "prefix_cache_hit_rate": 0.62,
+    "token_amplification_factor": 4.6489,
+    "prefix_break_events": [
+      {
+        "step_id": 6,
+        "cause": "kv_cache_eviction_or_miss",
+        "previous_input_tokens": 11200,
+        "current_input_tokens": 12600,
+        "cached_input_tokens": 256,
+        "invalidated_tokens": 10944,
+        "detail": "Step 6 experienced KV prefix eviction after sandbox wait, losing 10,944 cached prefix tokens."
+      }
+    ]
+  },
+  "final_output": "Baseline execution finished for pytest-dev__pytest-11143."
+}

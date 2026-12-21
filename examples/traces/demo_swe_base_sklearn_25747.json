@@ -1,0 +1,284 @@
+{
+  "schema_version": "0.1.0",
+  "trace_id": "demo_swe_base_sklearn_25747",
+  "task": {
+    "task_id": "scikit-learn__scikit-learn-25747",
+    "dataset": "swebench_verified_paired",
+    "repo_name": "scikit-learn/scikit-learn",
+    "prompt": "Preserve custom pandas DataFrame index in FeatureUnion._hstack when set_output(transform='pandas') aggregates transformers returning shifted indices.",
+    "expected_answer": "All 15 tests in sklearn/utils/tests/test_set_output.py pass without regressions.",
+    "metadata": {
+      "cohort_role": "baseline",
+      "static_retrieval_score": 0.64,
+      "context_policy": "sliding_window_truncation"
+    }
+  },
+  "runtime": {
+    "run_id": "run_base_sklearn_25747",
+    "model": "qwen2.5-coder-32b-base",
+    "scaffold": "openhands-v0.18-sliding-trunc",
+    "agent_version": "0.18.0",
+    "container_image": "ghcr.io/dslthu/swebench-runner:1.8",
+    "git_commit": "89b10d4",
+    "started_at": "2026-12-15T12:20:00Z",
+    "ended_at": "2026-12-15T12:20:18Z"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:20:01Z",
+      "status": "ok",
+      "reasoning_summary": "Inspect unrelated module README.rst.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "README.rst",
+        "tool_schema_hash": "v1_static"
+      },
+      "observation": {
+        "file_path": "README.rst",
+        "chars": 5100
+      },
+      "input_tokens": 2100,
+      "output_tokens": 65,
+      "cached_input_tokens": 1024,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 220,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 2,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:20:02Z",
+      "status": "ok",
+      "reasoning_summary": "Inspect unrelated module sklearn/pipeline.py.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "sklearn/pipeline.py",
+        "tool_schema_hash": "v1_static"
+      },
+      "observation": {
+        "file_path": "sklearn/pipeline.py",
+        "chars": 5100
+      },
+      "input_tokens": 4200,
+      "output_tokens": 65,
+      "cached_input_tokens": 2100,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 220,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 3,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:20:03Z",
+      "status": "ok",
+      "reasoning_summary": "Inspect unrelated module sklearn/compose/_column_transformer.py.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "sklearn/compose/_column_transformer.py",
+        "tool_schema_hash": "v1_static"
+      },
+      "observation": {
+        "file_path": "sklearn/compose/_column_transformer.py",
+        "chars": 5100
+      },
+      "input_tokens": 6300,
+      "output_tokens": 65,
+      "cached_input_tokens": 4200,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 220,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 4,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:20:04Z",
+      "status": "ok",
+      "reasoning_summary": "Inspect unrelated module doc/modules/compose.rst.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "doc/modules/compose.rst",
+        "tool_schema_hash": "v1_static"
+      },
+      "observation": {
+        "file_path": "doc/modules/compose.rst",
+        "chars": 5100
+      },
+      "input_tokens": 8400,
+      "output_tokens": 65,
+      "cached_input_tokens": 6300,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 220,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 5,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:20:05Z",
+      "status": "ok",
+      "reasoning_summary": "Read sklearn/utils/_set_output.py after dynamic MCP tool injection mutated schema.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "sklearn/utils/_set_output.py",
+        "tool_schema_hash": "v2_dynamic_injected"
+      },
+      "observation": {
+        "file_path": "sklearn/utils/_set_output.py",
+        "chars": 4900
+      },
+      "input_tokens": 10400,
+      "output_tokens": 82,
+      "cached_input_tokens": 128,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 690,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 6,
+      "step_type": "file_edit",
+      "timestamp": "2026-12-15T14:20:07Z",
+      "status": "ok",
+      "reasoning_summary": "Apply partial index wrapper edit to sklearn/utils/_set_output.py.",
+      "action": {
+        "operation": "edit_file",
+        "file_path": "sklearn/utils/_set_output.py",
+        "tool_schema_hash": "v3_mutated"
+      },
+      "observation": {
+        "file_path": "sklearn/utils/_set_output.py",
+        "status": "edited"
+      },
+      "input_tokens": 11800,
+      "output_tokens": 104,
+      "cached_input_tokens": 128,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 640,
+      "artifacts": {
+        "file_path": "sklearn/utils/_set_output.py",
+        "diff": "--- a/sklearn/utils/_set_output.py\n+++ b/sklearn/utils/_set_output.py\n@@ -55,2 +55,2 @@\n-        return data_to_wrap\n+        return data_to_wrap.reset_index(drop=True)\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 7,
+      "step_type": "test_run",
+      "timestamp": "2026-12-15T14:20:09Z",
+      "status": "ok",
+      "reasoning_summary": "Run pytest sklearn/utils/tests/test_set_output.py; custom index stripped by reset_index.",
+      "action": {
+        "command": "pytest -q sklearn/utils/tests/test_set_output.py",
+        "tool_schema_hash": "v4_mutated"
+      },
+      "observation": {
+        "command": "pytest -q sklearn/utils/tests/test_set_output.py",
+        "returncode": 1,
+        "passed": false,
+        "passed_tests": 11,
+        "total_tests": 15
+      },
+      "input_tokens": 12900,
+      "output_tokens": 60,
+      "cached_input_tokens": 128,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 1180,
+      "artifacts": {
+        "stdout": "FAILED sklearn/utils/tests/test_set_output.py::test_pandas_custom_index - AssertionError\n",
+        "stderr": ""
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 8,
+      "step_type": "final",
+      "timestamp": "2026-12-15T14:20:10Z",
+      "status": "ok",
+      "reasoning_summary": "Conclude run with remaining index failures.",
+      "action": {
+        "action": "finish"
+      },
+      "observation": {
+        "final_output": "Failed custom index preservation."
+      },
+      "input_tokens": 13400,
+      "output_tokens": 48,
+      "cached_input_tokens": 12800,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 170,
+      "artifacts": null,
+      "error_message": null
+    }
+  ],
+  "metrics": {
+    "success": false,
+    "pass_rate": 0.7333,
+    "total_tokens": 70054,
+    "total_latency_ms": 3560,
+    "tool_call_count": 0,
+    "file_read_count": 5,
+    "file_edit_count": 1,
+    "test_run_count": 1,
+    "failure_tags": [
+      "test_failure_unresolved",
+      "excessive_file_reads",
+      "ineffective_edit",
+      "prefix_cache_invalidation"
+    ],
+    "ungrounded_edit_files": [],
+    "dead_read_files": [
+      "README.rst",
+      "sklearn/pipeline.py",
+      "sklearn/compose/_column_transformer.py",
+      "doc/modules/compose.rst"
+    ],
+    "dead_context_ratio": 0.8,
+    "loop_period": null,
+    "cached_input_tokens": 26808,
+    "uncached_prefill_tokens": 42692,
+    "prefix_cache_hit_rate": 0.3857,
+    "token_amplification_factor": 5.1866,
+    "prefix_break_events": [
+      {
+        "step_id": 5,
+        "cause": "tool_schema_mutation",
+        "previous_input_tokens": 8400,
+        "current_input_tokens": 10400,
+        "cached_input_tokens": 128,
+        "invalidated_tokens": 8272,
+        "detail": "Step 5 altered tool schema definition mid-episode, breaking KV prefix cache across 8,272 tokens."
+      },
+      {
+        "step_id": 6,
+        "cause": "tool_schema_mutation",
+        "previous_input_tokens": 10400,
+        "current_input_tokens": 11800,
+        "cached_input_tokens": 128,
+        "invalidated_tokens": 10272,
+        "detail": "Step 6 altered tool schema definition mid-episode, breaking KV prefix cache across 10,272 tokens."
+      },
+      {
+        "step_id": 7,
+        "cause": "tool_schema_mutation",
+        "previous_input_tokens": 11800,
+        "current_input_tokens": 12900,
+        "cached_input_tokens": 128,
+        "invalidated_tokens": 11672,
+        "detail": "Step 7 altered tool schema definition mid-episode, breaking KV prefix cache across 11,672 tokens."
+      }
+    ]
+  },
+  "final_output": "Baseline execution finished for scikit-learn__scikit-learn-25747."
+}

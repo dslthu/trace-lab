@@ -192,6 +192,11 @@ class OpenHandsAdapter:
             llm_metrics = ev.get("llm_metrics") if isinstance(ev.get("llm_metrics"), dict) else {}
             in_tokens = llm_metrics.get("input_tokens") or ev.get("input_tokens")
             out_tokens = llm_metrics.get("output_tokens") or ev.get("output_tokens")
+            cached_tokens = (
+                llm_metrics.get("cached_input_tokens")
+                if llm_metrics.get("cached_input_tokens") is not None
+                else llm_metrics.get("cache_read_tokens", ev.get("cached_input_tokens"))
+            )
             latency_ms = llm_metrics.get("latency_ms") or ev.get("latency_ms") or 25
 
             obs_type = obs_ev.get("observation") if obs_ev else None
@@ -219,6 +224,7 @@ class OpenHandsAdapter:
                         artifacts={"file_path": file_path, "content_preview": obs_content[:1500]},
                         input_tokens=in_tokens,
                         output_tokens=out_tokens,
+                        cached_input_tokens=cached_tokens,
                         latency_ms=latency_ms,
                         error_message=error_msg,
                     )
@@ -240,6 +246,7 @@ class OpenHandsAdapter:
                         artifacts={"file_path": file_path, "diff": diff or obs_content[:1500]},
                         input_tokens=in_tokens,
                         output_tokens=out_tokens,
+                        cached_input_tokens=cached_tokens,
                         latency_ms=latency_ms,
                         error_message=error_msg,
                     )
@@ -265,6 +272,7 @@ class OpenHandsAdapter:
                             artifacts={"stdout": obs_content, "stderr": str(obs_extras.get("stderr", ""))},
                             input_tokens=in_tokens,
                             output_tokens=out_tokens,
+                            cached_input_tokens=cached_tokens,
                             latency_ms=latency_ms,
                             error_message=error_msg,
                         )
@@ -282,6 +290,7 @@ class OpenHandsAdapter:
                             artifacts={"stdout": obs_content},
                             input_tokens=in_tokens,
                             output_tokens=out_tokens,
+                            cached_input_tokens=cached_tokens,
                             latency_ms=latency_ms,
                             error_message=error_msg,
                         )
@@ -299,6 +308,7 @@ class OpenHandsAdapter:
                         observation={"final_output": final_output},
                         input_tokens=in_tokens,
                         output_tokens=out_tokens,
+                        cached_input_tokens=cached_tokens,
                         latency_ms=latency_ms,
                     )
                 )
@@ -313,6 +323,7 @@ class OpenHandsAdapter:
                         action={"action": str(action_name)},
                         input_tokens=in_tokens,
                         output_tokens=out_tokens,
+                        cached_input_tokens=cached_tokens,
                         latency_ms=latency_ms,
                         error_message=error_msg,
                     )
@@ -391,6 +402,16 @@ class OpenAICompatibleAdapter:
             usage = msg.get("usage") if isinstance(msg.get("usage"), dict) else {}
             in_tokens = usage.get("prompt_tokens") or usage.get("input_tokens")
             out_tokens = usage.get("completion_tokens") or usage.get("output_tokens")
+            prompt_details = (
+                usage.get("prompt_tokens_details")
+                if isinstance(usage.get("prompt_tokens_details"), dict)
+                else {}
+            )
+            cached_tokens = (
+                prompt_details.get("cached_tokens")
+                if prompt_details.get("cached_tokens") is not None
+                else usage.get("cached_tokens", usage.get("cached_input_tokens"))
+            )
             turn_latency = int(msg.get("latency_ms") or 45)
             content_summary = sanitize_reasoning_summary(
                 msg.get("content") if isinstance(msg.get("content"), str) else None
@@ -414,6 +435,7 @@ class OpenAICompatibleAdapter:
                             observation={"final_output": final_output[:500]},
                             input_tokens=in_tokens,
                             output_tokens=out_tokens,
+                            cached_input_tokens=cached_tokens,
                             latency_ms=turn_latency,
                         )
                     )
@@ -428,6 +450,7 @@ class OpenAICompatibleAdapter:
                             action={"intent": "reason"},
                             input_tokens=in_tokens,
                             output_tokens=out_tokens,
+                            cached_input_tokens=cached_tokens,
                             latency_ms=turn_latency,
                         )
                     )
@@ -461,6 +484,7 @@ class OpenAICompatibleAdapter:
                 tool_latency = int(tool_resp.get("latency_ms") or (turn_latency if tc_idx == 0 else 20))
                 step_in_tokens = in_tokens if tc_idx == 0 else None
                 step_out_tokens = out_tokens if tc_idx == 0 else None
+                step_cached_tokens = cached_tokens if tc_idx == 0 else None
 
                 status = StepStatus.ok
                 error_msg: str | None = None
@@ -488,6 +512,7 @@ class OpenAICompatibleAdapter:
                             artifacts={"file_path": file_path, "content_preview": tool_text[:1500]},
                             input_tokens=step_in_tokens,
                             output_tokens=step_out_tokens,
+                            cached_input_tokens=step_cached_tokens,
                             latency_ms=tool_latency,
                             error_message=error_msg,
                         )
@@ -509,6 +534,7 @@ class OpenAICompatibleAdapter:
                             artifacts={"file_path": file_path, "diff": diff or tool_text[:1500]},
                             input_tokens=step_in_tokens,
                             output_tokens=step_out_tokens,
+                            cached_input_tokens=step_cached_tokens,
                             latency_ms=tool_latency,
                             error_message=error_msg,
                         )
@@ -533,6 +559,7 @@ class OpenAICompatibleAdapter:
                             artifacts={"stdout": tool_text, "stderr": str(tool_resp.get("stderr", ""))},
                             input_tokens=step_in_tokens,
                             output_tokens=step_out_tokens,
+                            cached_input_tokens=step_cached_tokens,
                             latency_ms=tool_latency,
                             error_message=error_msg,
                         )
@@ -550,6 +577,7 @@ class OpenAICompatibleAdapter:
                             artifacts={"raw_output": tool_text[:1500]} if tool_text else None,
                             input_tokens=step_in_tokens,
                             output_tokens=step_out_tokens,
+                            cached_input_tokens=step_cached_tokens,
                             latency_ms=tool_latency,
                             error_message=error_msg,
                         )

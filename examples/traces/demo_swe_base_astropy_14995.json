@@ -1,0 +1,328 @@
+{
+  "schema_version": "0.1.0",
+  "trace_id": "demo_swe_base_astropy_14995",
+  "task": {
+    "task_id": "astropy__astropy-14995",
+    "dataset": "swebench_verified_paired",
+    "repo_name": "astropy/astropy",
+    "prompt": "Fix NDDataRef._apply_mask propagation in astropy/nddata/mixins/ndarithmetic.py when one operand has mask=None during bitwise_or mask combination.",
+    "expected_answer": "All 12 tests in astropy/nddata/mixins/tests/test_ndarithmetic.py pass without regressions.",
+    "metadata": {
+      "cohort_role": "baseline",
+      "static_retrieval_score": 0.68,
+      "context_policy": "sliding_window_truncation"
+    }
+  },
+  "runtime": {
+    "run_id": "run_base_astropy_14995",
+    "model": "qwen2.5-coder-32b-base",
+    "scaffold": "openhands-v0.18-sliding-trunc",
+    "agent_version": "0.18.0",
+    "container_image": "ghcr.io/dslthu/swebench-runner:1.8",
+    "git_commit": "89b10d4",
+    "started_at": "2026-12-15T12:00:00Z",
+    "ended_at": "2026-12-15T12:00:18Z"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:00:01Z",
+      "status": "ok",
+      "reasoning_summary": "Broad retrieval read on README.rst.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "README.rst"
+      },
+      "observation": {
+        "file_path": "README.rst",
+        "chars": 4800
+      },
+      "input_tokens": 2200,
+      "output_tokens": 70,
+      "cached_input_tokens": 1200,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 210,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 2,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:00:02Z",
+      "status": "ok",
+      "reasoning_summary": "Broad retrieval read on docs/nddata/index.rst.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "docs/nddata/index.rst"
+      },
+      "observation": {
+        "file_path": "docs/nddata/index.rst",
+        "chars": 4800
+      },
+      "input_tokens": 4400,
+      "output_tokens": 70,
+      "cached_input_tokens": 2200,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 210,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 3,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:00:03Z",
+      "status": "ok",
+      "reasoning_summary": "Broad retrieval read on astropy/nddata/nduncertainty.py.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "astropy/nddata/nduncertainty.py"
+      },
+      "observation": {
+        "file_path": "astropy/nddata/nduncertainty.py",
+        "chars": 4800
+      },
+      "input_tokens": 6600,
+      "output_tokens": 70,
+      "cached_input_tokens": 4400,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 210,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 4,
+      "step_type": "file_read",
+      "timestamp": "2026-12-15T14:00:04Z",
+      "status": "ok",
+      "reasoning_summary": "Read target implementation astropy/nddata/mixins/ndarithmetic.py.",
+      "action": {
+        "operation": "read_file",
+        "file_path": "astropy/nddata/mixins/ndarithmetic.py"
+      },
+      "observation": {
+        "file_path": "astropy/nddata/mixins/ndarithmetic.py",
+        "chars": 8200
+      },
+      "input_tokens": 9400,
+      "output_tokens": 85,
+      "cached_input_tokens": 6500,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 250,
+      "artifacts": null,
+      "error_message": null
+    },
+    {
+      "step_id": 5,
+      "step_type": "file_edit",
+      "timestamp": "2026-12-15T14:00:06Z",
+      "status": "ok",
+      "reasoning_summary": "Attempt 1: patch astropy/nddata/mixins/ndarithmetic.py after sliding context compaction.",
+      "action": {
+        "operation": "edit_file",
+        "file_path": "astropy/nddata/mixins/ndarithmetic.py",
+        "context_compacted": true
+      },
+      "observation": {
+        "file_path": "astropy/nddata/mixins/ndarithmetic.py",
+        "status": "edited"
+      },
+      "input_tokens": 6100,
+      "output_tokens": 115,
+      "cached_input_tokens": 512,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 540,
+      "artifacts": {
+        "file_path": "astropy/nddata/mixins/ndarithmetic.py",
+        "diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -1,2 +1,2 @@\n-# incomplete attempt\n+# incomplete attempt retry\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 6,
+      "step_type": "test_run",
+      "timestamp": "2026-12-15T14:00:07Z",
+      "status": "ok",
+      "reasoning_summary": "Run pytest astropy/nddata/mixins/tests/test_ndarithmetic.py; same assertion failure persists.",
+      "action": {
+        "command": "pytest -q astropy/nddata/mixins/tests/test_ndarithmetic.py"
+      },
+      "observation": {
+        "command": "pytest -q astropy/nddata/mixins/tests/test_ndarithmetic.py",
+        "returncode": 1,
+        "passed": false,
+        "passed_tests": 9,
+        "total_tests": 12
+      },
+      "input_tokens": 6500,
+      "output_tokens": 68,
+      "cached_input_tokens": 768,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 1150,
+      "artifacts": {
+        "stdout": "FAILED astropy/nddata/mixins/tests/test_ndarithmetic.py::test_mask_none_operand - AssertionError: mask mismatch\n",
+        "stderr": ""
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 7,
+      "step_type": "file_edit",
+      "timestamp": "2026-12-15T14:00:09Z",
+      "status": "ok",
+      "reasoning_summary": "Attempt 2: patch astropy/nddata/mixins/ndarithmetic.py after sliding context compaction.",
+      "action": {
+        "operation": "edit_file",
+        "file_path": "astropy/nddata/mixins/ndarithmetic.py",
+        "context_compacted": true
+      },
+      "observation": {
+        "file_path": "astropy/nddata/mixins/ndarithmetic.py",
+        "status": "edited"
+      },
+      "input_tokens": 6400,
+      "output_tokens": 115,
+      "cached_input_tokens": 640,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 540,
+      "artifacts": {
+        "file_path": "astropy/nddata/mixins/ndarithmetic.py",
+        "diff": "--- a/astropy/nddata/mixins/ndarithmetic.py\n+++ b/astropy/nddata/mixins/ndarithmetic.py\n@@ -1,2 +1,2 @@\n-# incomplete attempt\n+# incomplete attempt retry\n"
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 8,
+      "step_type": "test_run",
+      "timestamp": "2026-12-15T14:00:10Z",
+      "status": "ok",
+      "reasoning_summary": "Run pytest astropy/nddata/mixins/tests/test_ndarithmetic.py; same assertion failure persists.",
+      "action": {
+        "command": "pytest -q astropy/nddata/mixins/tests/test_ndarithmetic.py"
+      },
+      "observation": {
+        "command": "pytest -q astropy/nddata/mixins/tests/test_ndarithmetic.py",
+        "returncode": 1,
+        "passed": false,
+        "passed_tests": 9,
+        "total_tests": 12
+      },
+      "input_tokens": 6800,
+      "output_tokens": 68,
+      "cached_input_tokens": 768,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 1150,
+      "artifacts": {
+        "stdout": "FAILED astropy/nddata/mixins/tests/test_ndarithmetic.py::test_mask_none_operand - AssertionError: mask mismatch\n",
+        "stderr": ""
+      },
+      "error_message": null
+    },
+    {
+      "step_id": 9,
+      "step_type": "final",
+      "timestamp": "2026-12-15T14:00:14Z",
+      "status": "ok",
+      "reasoning_summary": "Exhausted step budget in edit-test oscillation loop.",
+      "action": {
+        "action": "finish"
+      },
+      "observation": {
+        "final_output": "Unresolved failure after retry loop."
+      },
+      "input_tokens": 6600,
+      "output_tokens": 55,
+      "cached_input_tokens": 768,
+      "cache_write_tokens": null,
+      "sandbox_idle_ms": null,
+      "latency_ms": 180,
+      "artifacts": null,
+      "error_message": null
+    }
+  ],
+  "metrics": {
+    "success": false,
+    "pass_rate": 0.75,
+    "total_tokens": 55716,
+    "total_latency_ms": 4440,
+    "tool_call_count": 0,
+    "file_read_count": 4,
+    "file_edit_count": 2,
+    "test_run_count": 2,
+    "failure_tags": [
+      "test_failure_unresolved",
+      "excessive_file_reads",
+      "repeated_action_loop",
+      "ineffective_edit",
+      "prefix_cache_invalidation"
+    ],
+    "ungrounded_edit_files": [],
+    "dead_read_files": [
+      "README.rst",
+      "docs/nddata/index.rst",
+      "astropy/nddata/nduncertainty.py"
+    ],
+    "dead_context_ratio": 0.75,
+    "loop_period": 2,
+    "cached_input_tokens": 17756,
+    "uncached_prefill_tokens": 37244,
+    "prefix_cache_hit_rate": 0.3228,
+    "token_amplification_factor": 5.8511,
+    "prefix_break_events": [
+      {
+        "step_id": 5,
+        "cause": "mid_history_truncation",
+        "previous_input_tokens": 9400,
+        "current_input_tokens": 6100,
+        "cached_input_tokens": 512,
+        "invalidated_tokens": 5588,
+        "detail": "Step 5 mutated/truncated mid-history context (9,400 -> 6,100 tok), forcing 5,588 tokens of uncached re-prefill."
+      },
+      {
+        "step_id": 6,
+        "cause": "dynamic_prompt_injection",
+        "previous_input_tokens": 6100,
+        "current_input_tokens": 6500,
+        "cached_input_tokens": 768,
+        "invalidated_tokens": 5332,
+        "detail": "Step 6 invalidated 5,332 prefix tokens near prompt header (cached=768 vs expected>=6,100)."
+      },
+      {
+        "step_id": 7,
+        "cause": "mid_history_truncation",
+        "previous_input_tokens": 6500,
+        "current_input_tokens": 6400,
+        "cached_input_tokens": 640,
+        "invalidated_tokens": 5760,
+        "detail": "Step 7 mutated/truncated mid-history context (6,500 -> 6,400 tok), forcing 5,760 tokens of uncached re-prefill."
+      },
+      {
+        "step_id": 8,
+        "cause": "dynamic_prompt_injection",
+        "previous_input_tokens": 6400,
+        "current_input_tokens": 6800,
+        "cached_input_tokens": 768,
+        "invalidated_tokens": 5632,
+        "detail": "Step 8 invalidated 5,632 prefix tokens near prompt header (cached=768 vs expected>=6,400)."
+      },
+      {
+        "step_id": 9,
+        "cause": "dynamic_prompt_injection",
+        "previous_input_tokens": 6800,
+        "current_input_tokens": 6600,
+        "cached_input_tokens": 768,
+        "invalidated_tokens": 5832,
+        "detail": "Step 9 invalidated 5,832 prefix tokens near prompt header (cached=768 vs expected>=6,600)."
+      }
+    ]
+  },
+  "final_output": "Baseline execution finished for astropy__astropy-14995."
+}

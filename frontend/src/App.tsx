@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  IS_STATIC_DEMO,
   getAdaptersCatalog,
   getFailureTags,
   getRun,
@@ -214,9 +215,12 @@ export default function App() {
         <div className="brandBlock">
           <div className="brandTitleRow">
             <h1>TraceLab</h1>
-            {versionInfo && (
-              <span className="versionPill">v{versionInfo.app_version}</span>
-            )}
+            <div className="badgeRow">
+              {IS_STATIC_DEMO && <span className="demoModePill">Live Demo</span>}
+              {versionInfo && (
+                <span className="versionPill">v{versionInfo.app_version}</span>
+              )}
+            </div>
           </div>
           <p>Agent Trajectory Observability, Failure-Mode Eval &amp; Regression Platform</p>
         </div>
@@ -455,7 +459,10 @@ export default function App() {
         )}
 
         {selectedTrace && activeTab === "rollout" && (
-          <RolloutPanel traceId={selectedTrace.trace_id} />
+          <RolloutPanel
+            traceId={selectedTrace.trace_id}
+            taskId={selectedTrace.task.task_id}
+          />
         )}
       </main>
 

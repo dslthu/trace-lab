@@ -19,6 +19,11 @@ dist/
 .env
 .env.local
 
+# SQLite WAL local index artifacts
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
 # Runtime traces (keep curated out-of-the-box demo traces tracked)
 examples/traces/*.json
 !examples/traces/demo_*.json
