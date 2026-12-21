@@ -18,8 +18,13 @@ jobs:
   build:
     name: Build Static TraceLab Workbench
     runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages_cfg.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
+      - id: pages_cfg
+        uses: actions/configure-pages@v5
+        continue-on-error: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -49,6 +54,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
+    if: needs.build.outputs.pages_enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

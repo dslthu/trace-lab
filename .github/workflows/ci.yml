@@ -44,9 +44,9 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r backend/requirements.txt
-          cd frontend && npm ci
+          (cd frontend && npm ci)
       - name: Typecheck & build (live + static demo modes)
         run: |
           PYTHONPATH=backend python -m app.cli export-static-demo --output frontend/public/demo-data.json
-          cd frontend && npm run build
-          cd frontend && VITE_STATIC_DEMO=1 VITE_BASE_PATH=/trace-lab/ npm run build
+          (cd frontend && npm run build)
+          (cd frontend && VITE_STATIC_DEMO=1 VITE_BASE_PATH=/trace-lab/ npm run build)
