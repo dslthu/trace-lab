@@ -107,6 +107,10 @@ PYTHONPATH=backend .venv/bin/python -m app.cli export-grpo --dataset swebench_ve
 PYTHONPATH=backend .venv/bin/python -m app.cli export-static-demo --output frontend/public/demo-data.json
 ```
 
+With no input selectors, `compare` uses the default paired cohort. To gate your own runs, pass both
+`--candidate-path` and `--baseline-path`, or both `--candidate-model` and `--baseline-model` with an optional
+`--dataset` filter. Incomplete or mixed selectors exit with code 2 before writing a report, even with `--no-gate`.
+
 ### Option 3: Docker Compose
 
 ```bash

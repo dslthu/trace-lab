@@ -60,11 +60,19 @@ def _load_traces_from_path(path: Path) -> list[AgentTrace]:
     return traces
 
 
-def _cmd_compare(args: argparse.Namespace) -> int:
-    if args.candidate_path and args.baseline_path:
+def _cmd_compare(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    store_filters = (args.candidate_model, args.baseline_model, args.dataset)
+    use_store = any(value is not None for value in store_filters)
+    if args.candidate_path is not None or args.baseline_path is not None:
+        if not args.candidate_path or not args.baseline_path:
+            parser.error("compare requires both --candidate-path and --baseline-path.")
+        if use_store:
+            parser.error("Use --candidate-path and --baseline-path without model or dataset filters.")
         cand_traces = _load_traces_from_path(Path(args.candidate_path))
         base_traces = _load_traces_from_path(Path(args.baseline_path))
-    elif args.candidate_model and args.baseline_model:
+    elif use_store:
+        if not args.candidate_model or not args.baseline_model:
+            parser.error("Stored comparisons require both --candidate-model and --baseline-model.")
         cand_summaries = trace_store.list_traces(dataset=args.dataset, model=args.candidate_model)
         base_summaries = trace_store.list_traces(dataset=args.dataset, model=args.baseline_model)
         cand_traces = [trace_store.load_trace(s["trace_id"]) for s in cand_summaries]
@@ -229,7 +237,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "compare":
-        return _cmd_compare(args)
+        return _cmd_compare(args, parser)
     if args.command == "export-grpo":
         return _cmd_export_grpo(args)
     if args.command == "export-static-demo":
